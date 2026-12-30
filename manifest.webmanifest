@@ -1,0 +1,10 @@
+{
+  "name": "Deepak Battery And Electronics",
+  "short_name": "Deepak Store",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#172554",
+  "description": "Shop online from Deepak Battery And Electronics",
+  "icons": []
+}

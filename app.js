@@ -1,0 +1,27 @@
+const CATS=[["सभी","✨"],["Fridge","🧊"],["Washing Machine","🫧"],["Mobile","📱"],["AC & Cooler","❄️"],["Battery & Inverter","🔋"],["TV & Electronics","📺"],["Other","🏠"]];
+const starter=[
+ ["Fridge","Fridge","🧊"],["Washing Machine","Washing Machine","🫧"],["Mobile Phone","Mobile","📱"],["Air Conditioner","AC & Cooler","❄️"],["Air Cooler","AC & Cooler","🌬️"],["Battery","Battery & Inverter","🔋"],["Inverter","Battery & Inverter","⚡"],["LED TV","TV & Electronics","📺"],["Mixer Grinder","Other","🥣"],["Solar Panel","Other","☀️"]
+].map((x,i)=>({id:"s"+i,name:x[0],cat:x[1],price:0,image:"",emoji:x[2]}));
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let products=read("db_products",starter),cart=[],active="सभी",settings=read("db_settings",{upi:"",wa:"919099779419"});
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("db_products",JSON.stringify(products))}
+function waLink(msg){return "https://wa.me/"+(settings.wa||"919099779419")+"?text="+encodeURIComponent(msg)}
+function renderCats(){$("categories").innerHTML=CATS.map(([n,e])=>`<button class="cat ${active===n?"active":""}" data-cat="${n}"><span>${e}</span><b>${n}</b></button>`).join("");document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{active=b.dataset.cat;renderCats();renderProducts()})}
+function renderProducts(){let list=products.filter(p=>(active==="सभी"||p.cat===active)&&(`${p.name} ${p.cat}`).toLowerCase().includes($("search").value.toLowerCase()));let sort=$("sort").value;if(sort==="low")list.sort((a,b)=>(a.price||1e15)-(b.price||1e15));if(sort==="high")list.sort((a,b)=>(b.price||0)-(a.price||0));$("productGrid").innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-img">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.remove()">`:p.emoji||"📦"}</div><div class="product-body"><span class="muted">${esc(p.cat)}</span><h3>${esc(p.name)}</h3><div class="price">${p.price?`₹${Number(p.price).toLocaleString("en-IN")}`:"कीमत पूछें"}</div><button class="add" data-add="${p.id}">कार्ट में जोड़ें</button></div></article>`).join(""):`<p>कोई सामान नहीं मिला। WhatsApp पर पूछें।</p>`;document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>add(b.dataset.add))}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function add(id){let p=products.find(x=>x.id===id);if(p){cart.push(p);$("cartCount").textContent=cart.length}}
+function showCart(){$("cartItems").innerHTML=cart.length?cart.map((p,i)=>`<div class="cart-row"><span>${esc(p.name)}</span><b>${p.price?"₹"+Number(p.price).toLocaleString("en-IN"):"कीमत पूछें"} <button onclick="removeCart(${i})">×</button></b></div>`).join(""):"कार्ट खाली है";$("cartTotal").textContent=cart.length?"कुल: "+(cart.every(p=>p.price)? "₹"+cart.reduce((s,p)=>s+Number(p.price),0).toLocaleString("en-IN"):"कीमत दुकान से कन्फर्म होगी"):"";$("cartModal").classList.remove("hidden")}
+window.removeCart=i=>{cart.splice(i,1);$("cartCount").textContent=cart.length;showCart()};
+$("cartFab").onclick=showCart;
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$ (b.dataset.close).classList.add("hidden"));
+$("checkout").onclick=()=>{if(!cart.length)return alert("पहले सामान चुनें।");let msg="नमस्ते Deepak Battery And Electronics,%0Aमुझे ये सामान ऑर्डर करना है:%0A"+cart.map((p,i)=>`${i+1}. ${p.name} — ${p.price?"₹"+p.price:"कीमत पूछें"}`).join("%0A")+"%0Aकृपया उपलब्धता, फाइनल कीमत और डिलीवरी कन्फर्म करें।";location.href=waLink(decodeURIComponent(msg))};
+$("search").oninput=renderProducts;$("searchBtn").onclick=renderProducts;$("sort").onchange=renderProducts;
+$("helpWhatsApp").href=waLink("नमस्ते, मुझे आपके सामान और डिलीवरी के बारे में जानकारी चाहिए।");
+$("adminOpen").onclick=()=>$("adminModal").classList.remove("hidden");
+$("unlock").onclick=()=>{if($("adminPin").value==="2580"){$("adminArea").classList.remove("hidden");$("upiId").value=settings.upi;$("waNumber").value=settings.wa;renderAdmin()}else alert("गलत PIN। शुरुआती PIN 2580 है; इसे बदलने का विकल्प अगली अपडेट में जोड़ा जा सकता है।")};
+function renderAdmin(){$("pCat").innerHTML=CATS.slice(1).map(c=>`<option>${c[0]}</option>`).join("");$("adminProducts").innerHTML=products.map(p=>`<div class="admin-item"><span>${esc(p.name)} ${p.price?"₹"+p.price:""}</span><button data-del="${p.id}">हटाएँ</button></div>`).join("");document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{products=products.filter(p=>p.id!==b.dataset.del);save();renderAdmin();renderProducts()})}
+$("addProduct").onclick=()=>{let name=$("pName").value.trim();if(!name)return alert("प्रोडक्ट का नाम लिखें");products.unshift({id:"p"+Date.now(),name,cat:$("pCat").value,price:Number($("pPrice").value)||0,image:$("pImage").value.trim(),emoji:"📦"});save();$("pName").value=$("pPrice").value=$("pImage").value="";renderAdmin();renderProducts();alert("प्रोडक्ट इसी डिवाइस में सेव हुआ।")};
+$("saveSettings").onclick=()=>{settings={upi:$("upiId").value.trim(),wa:$("waNumber").value.trim()||"919099779419"};localStorage.setItem("db_settings",JSON.stringify(settings));$("helpWhatsApp").href=waLink("नमस्ते, मुझे जानकारी चाहिए।");alert("सेटिंग सेव हुई।")};
+$("year").textContent=new Date().getFullYear();renderCats();renderProducts();$("helpWhatsApp").href=waLink("नमस्ते, मुझे जानकारी चाहिए।");
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));

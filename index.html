@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172554"><meta name="description" content="Deepak Battery And Electronics - online product catalogue and WhatsApp orders">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>Deepak Battery And Electronics</title>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo">DB</div><div><b>Deepak Battery</b><small>AND ELECTRONICS</small></div></div>
+  <button class="admin-link" id="adminOpen">Admin</button>
+</header>
+<section class="searchbar"><input id="search" placeholder="सामान खोजें — Fridge, Mobile, Battery..."><button id="searchBtn">खोजें</button></section>
+<section class="hero"><div><span class="eyebrow">आपकी अपनी ऑनलाइन दुकान</span><h1>घर बैठे पसंद करें,<br>WhatsApp पर ऑर्डर करें।</h1><p>इलेक्ट्रॉनिक्स और होम अप्लायंसेज़ की खरीदारी अब आसान।</p><a class="hero-btn" href="#products">सामान देखें <span>→</span></a></div><div class="hero-art">🛍️</div></section>
+<section class="benefits"><div>🚚 <b>Free Delivery</b><small>दुकान की शर्तों के अनुसार</small></div><div>💳 <b>UPI Payment</b><small>सीधे UPI ऐप से</small></div><div>🤝 <b>Local Support</b><small>अपनी दुकान, अपना भरोसा</small></div></section>
+<main>
+  <div class="section-head"><div><span class="eyebrow">EXPLORE</span><h2>कैटेगरी चुनें</h2></div></div>
+  <div class="categories" id="categories"></div>
+  <div class="section-head products-head" id="products"><div><span class="eyebrow">OUR STORE</span><h2>सभी प्रोडक्ट</h2></div><select id="sort"><option value="default">सुझाए गए</option><option value="low">कम कीमत पहले</option><option value="high">ज्यादा कीमत पहले</option></select></div>
+  <div class="product-grid" id="productGrid"></div>
+  <section class="order-help"><div><h2>कुछ पूछना है?</h2><p>प्रोडक्ट की कीमत, उपलब्धता और डिलीवरी के लिए WhatsApp करें।</p></div><a id="helpWhatsApp" class="green-btn" target="_blank" rel="noopener">WhatsApp करें</a></section>
+</main>
+<footer><b>Deepak Battery And Electronics</b><p>Pathari Bazar, Tarabganj Road, near Petrol Pump, Gonda, Uttar Pradesh - 271123</p><p>📞 9099779419 · 8303595094</p><small>© <span id="year"></span> Deepak Battery And Electronics</small></footer>
+<div class="cart-fab" id="cartFab">🛒 <span id="cartCount">0</span> कार्ट</div>
+<div class="overlay hidden" id="cartModal"><div class="panel"><button class="close" data-close="cartModal">×</button><h2>आपका कार्ट</h2><div id="cartItems"></div><div class="total" id="cartTotal"></div><button class="primary full" id="checkout">WhatsApp पर ऑर्डर करें</button><p class="hint">ऑर्डर भेजने से पहले दुकान से कीमत और उपलब्धता कन्फर्म होगी।</p></div></div>
+<div class="overlay hidden" id="adminModal"><div class="panel"><button class="close" data-close="adminModal">×</button><h2>Admin Panel</h2><p class="hint">डेमो एडमिन पैनल: बदलाव इसी ब्राउज़र/डिवाइस में सेव होते हैं।</p><label>Admin PIN<input id="adminPin" type="password" placeholder="PIN डालें"></label><button class="primary full" id="unlock">खोलें</button><div id="adminArea" class="hidden"><hr><h3>नया प्रोडक्ट जोड़ें</h3><label>नाम<input id="pName" placeholder="जैसे Haier Fridge"></label><label>कैटेगरी<select id="pCat"></select></label><label>कीमत (₹)<input id="pPrice" type="number" min="0" placeholder="खाली छोड़ें तो कीमत पूछें"></label><label>फोटो URL (वैकल्पिक)<input id="pImage" placeholder="https://..."></label><button class="primary full" id="addProduct">प्रोडक्ट जोड़ें</button><h3>UPI सेटिंग</h3><label>UPI ID<input id="upiId" placeholder="yourname@upi"></label><label>WhatsApp नंबर (91 सहित)<input id="waNumber" placeholder="919099779419"></label><button class="primary full" id="saveSettings">सेटिंग सेव करें</button><h3>प्रोडक्ट मैनेज करें</h3><div id="adminProducts"></div></div></div></div>
+<script src="app.js"></script>
+</body></html>
